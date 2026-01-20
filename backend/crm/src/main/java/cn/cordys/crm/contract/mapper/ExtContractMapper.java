@@ -29,4 +29,12 @@ public interface ExtContractMapper {
     void updateStage(@Param("id") String id, @Param("stage") String stage, @Param("userId") String userId, @Param("updateTime") long updateTime);
 
     List<Contract> selectByTimestamp(@Param("organizationId") String organizationId, @Param("timestampOld") long timestampOld, @Param("timestamp") long timestamp);
+
+    /**
+     * 查询指定时间范围内到期的合同
+     * @param startTime 开始时间
+     * @param endTime 结束时间
+     * @return 到期合同列表
+     */
+    List<Contract> selectExpiringContracts(@Param("startTime") long startTime, @Param("endTime") long endTime);
 }

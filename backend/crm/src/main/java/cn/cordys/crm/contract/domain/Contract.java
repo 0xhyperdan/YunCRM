@@ -38,6 +38,9 @@ public class Contract extends BaseModel {
     @Schema(description = "合同结束时间")
     private Long endTime;
 
+    @Schema(description = "赠送时间(毫秒时间戳)")
+    private Long giftTime;
+
     @Schema(description = "作废原因")
     private String voidReason;
 

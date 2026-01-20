@@ -451,4 +451,15 @@
             update_time = #{updateTime}
         where id = #{id}
     </update>
+
+    <!-- 查询指定时间范围内到期的合同 -->
+    <select id="selectExpiringContracts" resultType="cn.cordys.crm.contract.domain.Contract">
+        SELECT *
+        FROM contract
+        WHERE end_time >= #{startTime}
+          AND end_time <![CDATA[<]]> #{endTime}
+          AND stage != 'VOID'
+          AND approval_status = 'APPROVED'
+        ORDER BY end_time ASC
+    </select>
 </mapper>
